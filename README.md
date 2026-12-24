@@ -8,24 +8,24 @@ All data is synthetic.
 ```bash
 # 1. Create and activate a virtual environment
 python -m venv .venv
-source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+source .venv/bin/activate          # Windows PowerShell: .venv\\Scripts\\Activate.ps1
 
 # 2. Install pinned dependencies and this package
 pip install -r requirements.txt
 
 # 3. Generate the data and run the tests
-python -m matcher.data_gen && pytest
+python -m matcher.data\_gen \&\& pytest
 ```
 
 In Windows PowerShell 5, run the two commands in step 3 on separate lines.
 
 ## Data (`data/synthetic/`, seed 42)
 
-| File | Rows | Fields |
-|---|---|---|
-| `candidates.jsonl` | 300 | `candidate_id`, `city`, `years_exp`, `raw_skills`, `resume_text` |
-| `jobs.jsonl` | 60 | `job_id`, `title`, `required_skills`, `preferred_skills`, `created_at` |
-| `applications.jsonl` | 1,200 | `candidate_id`, `job_id`, `applied_at`, `shortlisted` |
+|File|Rows|Fields|
+|-|-|-|
+|`candidates.jsonl`|300|`candidate\_id`, `city`, `years\_exp`, `raw\_skills`, `resume\_text`|
+|`jobs.jsonl`|60|`job\_id`, `title`, `required\_skills`, `preferred\_skills`, `created\_at`|
+|`applications.jsonl`|1,200|`candidate\_id`, `job\_id`, `applied\_at`, `shortlisted`|
 
 Timestamps are UTC, from 2026-01-01 up to (not including) 2026-07-01.
 
@@ -40,3 +40,38 @@ City is not an input to it. Results on this data say nothing about real hiring.
 The generator uses a local `random.Random(seed)`, fixed dates, sorted JSON keys
 and LF line endings. Tests check that two separate processes give identical
 bytes and that the committed files match the generator.
+
+\## Windows Git Bash Setup
+
+
+
+If you are using Git Bash on Windows, activate the virtual environment with:
+
+
+
+```bash
+
+source .venv/Scripts/activate
+
+```
+
+
+
+Then install dependencies and verify the project:
+
+
+
+```bash
+
+python -m pip install -r requirements.txt
+
+python -m matcher.data\_gen
+
+python -m pytest -q
+
+```
+
+
+
+Expected test result: `6 passed`.
+
