@@ -75,3 +75,17 @@ python -m pytest -q
 
 Expected test result: `6 passed`.
 
+## 🚀 Published on Agensi
+
+**Resume Matcher Pro** is now live on Agensi!
+
+Analyze resumes against job descriptions, calculate matching scores, identify missing skills, and rank suitable job opportunities.
+
+- **Platform:** Agensi
+- **Status:** Live
+- **Listing:** https://www.agensi.io/skills/resume-matcher-pro
+- **Price:** Free
+
+Try the skill: [Resume Matcher Pro on Agensi](https://www.agensi.io/skills/resume-matcher-pro)
+
+
